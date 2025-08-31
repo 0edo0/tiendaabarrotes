@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Productos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Gestor de Productos</h1>
+    </header>
+    <main>
+        <section class="search-section">
+            <input type="text" id="searchInput" placeholder="Buscar producto...">
+            <div id="searchResults" class="search-results-dropdown"></div>
+            <button id="searchButton">Buscar</button>
+            <button id="addProductBtn" class="add-product-button">Agregar Nuevo Producto</button>
+        </section>
+
+        <section class="product-list-section">
+            <h2>Listado de Productos Buscados</h2>
+            <div class="product-grid" id="productList">
+                <!-- Los productos buscados se cargarán aquí -->
+            </div>
+        </section>
+
+        <section class="product-table-section">
+            <h2>Vista General de Productos</h2>
+            <div class="table-container">
+                <table id="productTable">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Unidad</th>
+                            <th>Precio (s/.)</th>
+                            <th>Notas / Detalles</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Los productos de la tabla se cargarán aquí -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal para el formulario de gestión de productos -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Gestión de Productos</h2>
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                <label for="productName">Producto:</label>
+                <input type="text" id="productName" required>
+
+                <label for="productUnit">Unidad:</label>
+                <input type="text" id="productUnit" required>
+
+                <label for="productPrice">Precio (s/.):</label>
+                <input type="number" id="productPrice" step="0.01">
+
+                <label for="productNotes">Notas / Detalles:</label>
+                <textarea id="productNotes"></textarea>
+
+                <button type="submit" id="saveProductBtn">Agregar Producto</button>
+                <button type="button" id="cancelEditBtn" class="cancel-button" style="display: none;">Cancelar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
